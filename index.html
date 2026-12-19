@@ -137,6 +137,29 @@ nav.top+.tools{margin-inline-start:8px}
 .opt:has(input:checked){border-color:var(--gold)}
 .warn{background:var(--panel);border-inline-start:3px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:14px;color:var(--soft);margin:0 0 16px}
 .list{margin:0 0 14px;padding-inline-start:18px;color:var(--soft)}
+.cos{display:grid;gap:10px;margin:10px 0 12px}
+.co{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px}
+.co:has(input[name=tsc]:checked){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.co .top{display:flex;align-items:center;gap:12px;cursor:pointer}
+.co .top input{width:20px;height:20px;accent-color:var(--gold);margin:0;flex:none}
+.co .top b{font:400 19px/1.2 var(--serif);flex:1}
+.co .tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--gold);color:var(--gold);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.co dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:14px}
+.co dt{color:var(--soft)}
+.co dd{margin:0}
+.co .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.co .pr div{background:var(--panel);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--soft)}
+.co .pr b{display:block;color:var(--ink);font:500 16px/1.3 var(--sans)}
+.co .cmpck{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--soft);font-weight:400;flex-direction:row;cursor:pointer;min-height:36px}
+.co .cmpck input{width:18px;height:18px;min-height:0;accent-color:var(--gold);margin:0}
+.yes{color:#3f8a4f}.no{color:var(--red)}.tbc{color:var(--soft)}
+.panel.wide{max-width:900px}
+.tblwrap{overflow-x:auto;margin:12px -4px 0;padding:0 4px}
+table.cmp{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:start;vertical-align:top}
+table.cmp thead th{font:400 17px/1.2 var(--serif);background:var(--panel)}
+table.cmp tbody th{color:var(--soft);font-weight:500;width:28%}
+table.cmp .btn{margin-top:4px}
 
 /* form */
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -147,7 +170,9 @@ textarea{min-height:80px;resize:vertical}
 .err{grid-column:1/-1;color:var(--red);font-weight:500;min-height:1.2em;margin:0;font-size:14px}
 .out{background:var(--teak);color:#efe6d8;border-radius:16px;padding:16px;margin-top:6px}
 .out pre{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0 0 14px;color:#e9dfcf}
-.send{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.send{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.send{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.send .btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 .send .btn{padding:0 10px;font-size:14px}
 .send .btn.line{color:#efe6d8}
 .ok{color:var(--gold2);font-size:13px;min-height:1.3em;margin:10px 0 0}
@@ -265,6 +290,9 @@ html.locked #gate{display:flex}
 #gate .lang{justify-content:center;width:max-content;margin:0 auto 26px}
 #gate .em{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
 #gate .em a{border:1px solid #e0675d88;color:#ffb3ac;border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:13px}
+#gate .hostonly{display:inline-block;border:1px solid #d2b27a66;color:var(--gold2);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.08em;margin:0 0 16px}
+#gate .guestback{margin-top:26px;padding-top:20px;border-top:1px solid #ffffff1f}
+#gate .guestback .btn{color:#fbf3e6;border-color:#d2b27a}
 #gate .hostlink{background:none;border:0;color:#8f8272;font:13px var(--sans);margin-top:22px;min-height:44px;cursor:pointer;text-decoration:underline}
 #gate label{color:#c9bcaa;text-align:start}
 #gate .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
@@ -347,11 +375,12 @@ html.locked #gate{display:flex}
       <a href="tel:191">191 <span data-i="sPol" style="margin-inline-start:6px">Police</span></a>
       <a href="tel:1155">1155 <span data-i="sTour" style="margin-inline-start:6px">Tourist police</span></a>
     </div>
-    <button type="button" class="hostlink" id="gHostBtn">Host</button>
+    <button type="button" class="hostlink" id="gHostBtn">For Host Only · 仅限房东 · สำหรับโฮสต์เท่านั้น</button>
   </div>
 
   <div class="box" id="gAdminLogin" hidden>
     <span class="mark"><span>D</span></span>
+    <span class="hostonly">For Host Only · 仅限房东 · สำหรับโฮสต์เท่านั้น</span>
     <h1 style="font-size:36px">สำหรับโฮสต์</h1>
     <p>ใส่รหัสแอดมินของโบ๊ท</p>
     <form id="aForm" novalidate>
@@ -359,7 +388,10 @@ html.locked #gate{display:flex}
       <button type="submit" class="btn gold">เข้าสู่ระบบ</button>
       <p class="gerr" id="aErr" role="alert"></p>
     </form>
-    <button type="button" class="hostlink" data-gback>กลับ</button>
+    <div class="guestback">
+      <p>Are you a guest? 您是客人吗？ ถ้าเป็นแขก กดปุ่มนี้</p>
+      <button type="button" class="btn line" data-gback>Guest? Tap here · 我是客人 · แขกกดตรงนี้</button>
+    </div>
   </div>
 
   <div class="box" id="gAdmin" hidden>
@@ -618,7 +650,7 @@ html.locked #gate{display:flex}
 <footer>
   <div class="wrap">
     <span><b>Doi Days</b> · <span data-i="footHost">Your host: Boat (Achitpol Uthairoek)</span></span>
-    <span><a href="#top" style="color:var(--gold2)" data-i="top">Back to top</a> · <button type="button" id="hostOpen" style="background:none;border:0;color:#8f8272;font:inherit;cursor:pointer;min-height:44px;text-decoration:underline">Host</button></span>
+    <span><a href="#top" style="color:var(--gold2)" data-i="top">Back to top</a> · <button type="button" id="hostOpen" style="background:none;border:0;color:#8f8272;font:inherit;cursor:pointer;min-height:44px;text-decoration:underline">For Host Only · 仅限房东 · สำหรับโฮสต์เท่านั้น</button></span>
   </div>
 </footer>
 
@@ -642,12 +674,28 @@ html.locked #gate{display:flex}
       <h3 id="tsTitle" style="font-size:28px"></h3>
       <p id="tsDesc" style="color:var(--soft)"></p>
       <ul class="list" id="tsHigh"></ul>
+      <strong data-i="chooseCo">Choose a tour company</strong>
+      <p class="note" style="margin:4px 0 0" data-i="coHelp">Each company runs this tour a little differently. Tick up to 3 to compare them side by side.</p>
+      <div class="cos" id="tsCos"></div>
+      <button type="button" class="btn line small" id="tsCmp" style="width:100%;margin-bottom:18px" data-i="compare">Compare companies</button>
       <strong data-i="chooseProg">Choose a program</strong>
       <div class="opts" id="tsProgs"></div>
       <strong data-i="chooseType">Join or private</strong>
       <div class="opts" id="tsTypes"></div>
       <p class="warn" id="tsWarn"></p>
       <button type="button" class="btn gold" id="tsBook" style="width:100%" data-i="bookTour">Book this tour</button>
+    </div>
+  </div>
+</div>
+
+<!-- compare companies -->
+<div class="sheet" id="cmpSheet" hidden>
+  <div class="panel wide" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+    <button type="button" class="x" data-cmpback aria-label="Back" style="background:var(--panel);color:var(--ink)">×</button>
+    <div class="in">
+      <h3 id="cmpTitle" style="font-size:26px;padding-inline-end:48px"></h3>
+      <p class="note" id="cmpSub" style="font-size:14px"></p>
+      <div class="tblwrap"><table class="cmp" id="cmpTbl"></table></div>
     </div>
   </div>
 </div>
@@ -663,6 +711,7 @@ html.locked #gate{display:flex}
         <input type="hidden" id="rq-kind" value="tour">
         <div class="g gc full" data-g="tour" style="display:contents">
           <label class="full"><span data-i="lTour">Tour</span><select id="rq-tour"></select></label>
+          <label class="full"><span data-i="lCo">Tour company</span><select id="rq-co"></select></label>
           <label><span data-i="lProg">Program</span><select id="rq-prog"></select></label>
           <label><span data-i="lType">Join or private</span><select id="rq-type"></select></label>
         </div>
@@ -683,6 +732,8 @@ html.locked #gate{display:flex}
         <label class="full"><span data-i="lName">Full name (as on passport)</span><input type="text" id="rq-name" autocomplete="name"></label>
         <label class="full"><span data-i="lContact">Your phone, WhatsApp, LINE or WeChat ID</span><input type="text" id="rq-contact" autocomplete="tel"></label>
         <label class="full g" data-g="tour car"><span data-i="lPickup">Pickup point</span><input type="text" id="rq-pickup" value="Tumi Pool Villa"></label>
+        <label class="full g" data-g="tour"><span data-i="lPay">How will you pay?</span><select id="rq-pay"></select></label>
+        <p class="note full g" data-g="tour" id="rqPayNote" style="margin:-6px 0 0"></p>
         <label class="full"><span data-i="lNotes">Notes (children's ages, allergies, anything else)</span><textarea id="rq-notes"></textarea></label>
         <p class="err" id="rqErr" role="alert"></p>
       </form>
@@ -692,6 +743,7 @@ html.locked #gate{display:flex}
           <a class="btn gold" id="sendWa" href="https://wa.me/66644049874" target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn line" id="sendLine" href="https://line.me/ti/p/raNsQ1Kf2P" target="_blank" rel="noopener">LINE</a>
           <a class="btn line" id="sendWc" href="https://u.wechat.com/kGqg2apHEiljg07Ikc4ltXA?s=2" target="_blank" rel="noopener">WeChat</a>
+          <a class="btn line" id="sendMail" href="#">Email</a>
         </div>
         <p class="ok" id="rqOk" aria-live="polite"></p>
         <p class="note" style="color:#b9ac9a;margin:6px 0 0" data-i="sendHelp">WhatsApp opens with your request ready to send. For LINE and WeChat, the request is copied first: open the chat with Boat and paste it.</p>
@@ -703,10 +755,18 @@ html.locked #gate{display:flex}
 <script>
 {
 const WA = "66644049874";
+// Boat's booking email. Put the address between the quotes, e.g. "name@gmail.com".
+// While it is empty, the Email button shows "coming soon" and sends nothing.
+const EMAIL = "";
 const L3 = (en, zh, th) => ({ en, zh, th });
 
 /* ---------- static text ---------- */
 const S = {
+  chooseCo: L3("Choose a tour company", "选择旅行社", "เลือกบริษัททัวร์"),
+  coHelp: L3("Each company runs this tour a little differently. Tick up to 3 to compare them side by side.", "每家旅行社的行程略有不同。最多勾选 3 家，即可并排比较。", "แต่ละบริษัทจัดทัวร์ไม่เหมือนกัน ติ๊กได้สูงสุด 3 บริษัทเพื่อเปรียบเทียบกัน"),
+  compare: L3("Compare companies", "比较旅行社", "เปรียบเทียบบริษัท"),
+  lCo: L3("Tour company", "旅行社", "บริษัททัวร์"),
+  lPay: L3("How will you pay?", "付款方式", "จ่ายเงินแบบไหน"),
   navTours: L3("Tours", "旅游行程", "ทัวร์"),
   navDining: L3("Dining", "餐厅", "ร้านอาหาร"),
   navCars: L3("Car rental", "租车", "เช่ารถ"),
@@ -929,6 +989,40 @@ const TOURS = [
     h: [],
     progs: [["eve", ""]] }
 ];
+/* ---------- tour companies ----------
+   Put each tour's companies in COS, keyed by the tour id (elephant, cooking, temples ...).
+   Until Boat sends the real list, every tour shows two SAMPLE companies with no real details.
+   Fields of a company:
+     id: short unique id, n: name, e.g. L3("Patara", "Patara", "Patara")
+     sample: true only for placeholders (shows a "Sample" tag)
+     acts: [L3(...), ...]            activities
+     rules: { ride: true, bathe: false, feed: true }   yes/no answers for the tour's RULES (leave out = to be confirmed)
+     dur: L3(...), group: L3(...)     duration, group size
+     progs: [["am", "07:00–07:30"], ["full", "07:00–07:30"]]   programs + pickup windows (leave out = the tour's own)
+     join, priv: price per person in THB, e.g. 1500 (null = ask Boat)
+     fee: card / payment-app surcharge in %, e.g. 3 (null = 3–5%, depends on company)
+     inc: [L3(...), ...]              what's included
+     reviews: [{ src: "Google", score: 4.8, of: 5, count: 1234, asof: "2026-12-19" }, { src: "Tripadvisor", ... }]
+              ratings change, so asof is the day Boat checked them (leave out = to be confirmed)
+*/
+const RULES = {
+  elephant: [
+    ["ride", L3("Elephant riding", "骑大象", "ขี่ช้าง")],
+    ["bathe", L3("Bathing with elephants", "与大象一起洗澡", "อาบน้ำกับช้าง")],
+    ["feed", L3("Feeding elephants", "喂大象", "ป้อนอาหารช้าง")]
+  ]
+};
+const COS = {
+  // elephant: [ { id: "patara", n: L3("Patara", "Patara", "Patara"), join: 1500, priv: 2500, fee: 3, ... } ]
+};
+const sampleCo = (tid, k) => ({ id: tid + "-s" + k, sample: true, n: L3("Sample company " + k, "示例旅行社 " + k, "บริษัทตัวอย่าง " + k), acts: [], rules: {}, dur: null, group: null, progs: null, join: null, priv: null, fee: null, inc: [], reviews: [] });
+const cosOf = x => !x ? [] : (COS[x.id] && COS[x.id].length ? COS[x.id] : [sampleCo(x.id, "A"), sampleCo(x.id, "B")]);
+const progsOf = (x, c) => (c && c.progs && c.progs.length) ? c.progs : x.progs;
+const PAY = [
+  ["cash", L3("Cash (listed price)", "现金（按标价）", "เงินสด (ราคาตามที่แสดง)")],
+  ["card", L3("Credit card (extra fee)", "信用卡（需加手续费）", "บัตรเครดิต (มีค่าธรรมเนียมเพิ่ม)")],
+  ["app", L3("Payment app, e.g. Alipay or WeChat Pay (extra fee)", "支付应用，如支付宝、微信支付（需加手续费）", "แอปจ่ายเงิน เช่น Alipay, WeChat Pay (มีค่าธรรมเนียมเพิ่ม)")]
+];
 const RESTS = [1, 2, 3].map(i => ({ id: "r" + i,
   n: L3("Restaurant " + i, "餐厅 " + i, "ร้านอาหาร " + i) }));
 const CARS = [
@@ -1017,6 +1111,37 @@ const TYPES = {
   private: { n: L3("Private", "包团", "ไพรเวท"), d: L3("Only your group, more flexible", "仅限您的团体，时间更灵活", "เฉพาะกลุ่มคุณ ยืดหยุ่นกว่า") }
 };
 const UI = {
+  sampleTag: L3("Sample", "示例", "ตัวอย่าง"),
+  sampleNote: L3("Sample listing. Boat will add the real company and its details soon.", "示例内容，Boat 会尽快补充真实的旅行社及详情。", "ข้อมูลตัวอย่าง โบ๊ทจะใส่บริษัทจริงและรายละเอียดเร็วๆ นี้"),
+  fAct: L3("Activities", "活动内容", "กิจกรรม"),
+  fDur: L3("Duration", "时长", "ระยะเวลา"),
+  fPick: L3("Pickup", "接送时间", "เวลารับ"),
+  fGroup: L3("Group size", "团队人数", "จำนวนคนต่อกลุ่ม"),
+  fInc: L3("Included", "费用包含", "รวมในราคา"),
+  fRev: L3("Reviews", "评价", "รีวิว"),
+  revCount: L3("{n} reviews", "{n} 条评价", "{n} รีวิว"),
+  revAsOf: L3("as of {d}", "截至 {d}", "ข้อมูล ณ {d}"),
+  fFee: L3("Card / app fee", "刷卡 / 应用支付手续费", "ค่าธรรมเนียมบัตร / แอป"),
+  tbc: L3("To be confirmed", "待确认", "รอยืนยัน"),
+  yes: L3("Yes", "可以", "ได้"),
+  no: L3("No", "不可以", "ไม่ได้"),
+  perPerson: L3("{p} THB / person", "每人 {p} 泰铢", "{p} บาท / คน"),
+  askPrice: L3("Ask Boat", "请咨询 Boat", "สอบถามโบ๊ท"),
+  feeDefault: L3("3–5%, depends on company", "3–5%，视旅行社而定", "3–5% แล้วแต่บริษัท"),
+  privExtra: L3("Private trips cost more than join trips. The extra charge depends on the company and your group size.", "包团费用高于拼团，具体加价视旅行社和人数而定。", "ไพรเวทราคาสูงกว่าจอยทริป ค่าใช้จ่ายเพิ่มแล้วแต่บริษัทและจำนวนคน"),
+  tickCmp: L3("Add to compare", "加入比较", "เพิ่มเพื่อเปรียบเทียบ"),
+  cmpTitle: L3("Compare: {t}", "比较：{t}", "เปรียบเทียบ: {t}"),
+  cmpSub: L3("Prices are per person, paid in cash. Paying by card or payment app adds a fee.", "价格为每人现金价，刷卡或使用支付应用需加收手续费。", "ราคาต่อคน จ่ายเงินสด ถ้าจ่ายด้วยบัตรหรือแอปจะมีค่าธรรมเนียมเพิ่ม"),
+  choose: L3("Choose", "选择", "เลือก"),
+  from: L3("From {p} THB", "{p} 泰铢起", "เริ่มต้น {p} บาท"),
+  coCount: L3("{n} companies", "{n} 家旅行社", "{n} บริษัท"),
+  listed: L3("Listed price (cash)", "标价（现金）", "ราคาที่แสดง (เงินสด)"),
+  payCash: L3("Cash: you pay the listed price.", "现金：按标价付款。", "เงินสด: จ่ายตามราคาที่แสดง"),
+  payFee: L3("Paying by card or payment app adds a fee: {f} ({c}).", "刷卡或使用支付应用需加收手续费：{f}（{c}）。", "จ่ายด้วยบัตรหรือแอปมีค่าธรรมเนียมเพิ่ม: {f} ({c})"),
+  mailSoonLbl: L3("Email (soon)", "邮件（即将开通）", "อีเมล (เร็วๆ นี้)"),
+  mailSoon: L3("Email booking is coming soon. Please send by WhatsApp, LINE or WeChat for now.", "邮件预订即将开通，目前请通过 WhatsApp、LINE 或微信发送。", "การจองทางอีเมลจะเปิดเร็วๆ นี้ ตอนนี้ส่งทาง WhatsApp, LINE หรือ WeChat ก่อนนะ"),
+  mailOpen: L3("Your email app is opening with the request. Press send.", "正在打开邮件应用，请点击发送。", "กำลังเปิดแอปอีเมล กดส่งได้เลย"),
+  mailSubj: L3("Doi Days booking request", "Doi Days 预订请求", "คำขอจอง Doi Days"),
   titleSvc: L3("Send Boat a request", "向 Boat 提出需求", "ส่งคำขอถึงโบ๊ท"),
   subSvc: L3("Extra towels, a cleaning time, something not working: tell Boat here.", "需要加毛巾、预约打扫时间，或有东西坏了？在这里告诉 Boat。", "ขอผ้าเช็ดตัวเพิ่ม นัดเวลาทำความสะอาด หรือของในบ้านเสีย บอกโบ๊ทได้ที่นี่"),
   hiName: L3("Welcome, {n}", "{n}，欢迎您", "ยินดีต้อนรับ {n}"),
@@ -1117,6 +1242,16 @@ let lang = "en", cat = "", openTour = null;
 const t = o => (o && (o[lang] || o.en)) || "";
 const icon = id => `<svg class="i"><use href="#${id}"/></svg>`;
 const pickText = w => w || t(ASK);
+const num = n => Number(n).toLocaleString("en-US");
+const priceTxt = n => n == null ? t(UI.askPrice) : t(UI.perPerson).replace("{p}", num(n));
+const feeTxt = c => c && c.fee != null ? "+" + c.fee + "%" : t(UI.feeDefault);
+const listTxt = a => a && a.length ? a.map(t).join(", ") : t(UI.tbc);
+const pickOf = (x, c) => progsOf(x, c).map(p => t(P[p[0]]) + ": " + pickText(p[1])).join(" · ");
+const yn = v => v === true ? `<span class="yes">✓ ${esc(t(UI.yes))}</span>` : v === false ? `<span class="no">✗ ${esc(t(UI.no))}</span>` : `<span class="tbc">${esc(t(UI.tbc))}</span>`;
+const coName = c => t(c.n);
+const revDate = d => new Date(d + "T00:00:00Z").toLocaleDateString({ en: "en-GB", zh: "zh-CN", th: "th-TH" }[lang], { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const revHTML = c => !(c.reviews && c.reviews.length) ? `<span class="tbc">${esc(t(UI.tbc))}</span>` : c.reviews.map(r =>
+  `<span style="display:block">${esc(r.src)}: <b>★ ${esc(r.score)}</b>${r.of ? "/" + esc(r.of) : ""}${r.count ? " · " + esc(t(UI.revCount).replace("{n}", num(r.count))) : ""}${r.asof ? ` <small class="tbc">(${esc(t(UI.revAsOf).replace("{d}", revDate(r.asof)))})</small>` : ""}</span>`).join("");
 
 /* ---------- render ---------- */
 function rChips() {
@@ -1130,11 +1265,12 @@ function rTours() {
   $("tourGrid").innerHTML = list.map(x => {
     const progs = x.progs.map(p => t(P[p[0]])).join(" · ");
     const pk = x.progs.find(p => p[1]);
+    const cos = cosOf(x), low = cos.map(c => c.join).filter(v => v != null).sort((a, b) => a - b)[0];
     return `<button type="button" class="card" data-tour="${x.id}">
       <div class="pic">${picHTML(x.img, x.icon, `<span class="badge">${esc(t(CATS.find(c => c.id === x.cat).n))}</span>`)}</div>
       <div class="body"><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p>
-        <div class="meta"><span>${icon("i-clock")}${esc(progs)}</span>${pk ? `<span>${icon("i-car")}${esc(t(UI.pickup))} ${pk[1]}</span>` : ""}<span>${icon("i-users")}${esc(t(TYPES.join.n))} / ${esc(t(TYPES.private.n))}</span></div>
-        <div class="price"><b>${esc(t(UI.price))}</b><span class="more">${esc(t(UI.view))} ${icon("i-arrow")}</span></div>
+        <div class="meta"><span>${icon("i-clock")}${esc(progs)}</span>${pk ? `<span>${icon("i-car")}${esc(t(UI.pickup))} ${pk[1]}</span>` : ""}<span>${icon("i-users")}${esc(t(TYPES.join.n))} / ${esc(t(TYPES.private.n))}</span><span>${icon("i-rule")}${esc(t(UI.coCount).replace("{n}", cos.length))}</span></div>
+        <div class="price"><b>${esc(low != null ? t(UI.from).replace("{p}", num(low)) : t(UI.price))}</b><span class="more">${esc(t(UI.view))} ${icon("i-arrow")}</span></div>
       </div></button>`;
   }).join("");
 }
@@ -1189,36 +1325,99 @@ function openTourSheet(id, keep) {
   $("tsTitle").textContent = t(x.n);
   $("tsDesc").textContent = t(x.d);
   $("tsHigh").innerHTML = x.h.map(h => `<li>${esc(t(h))}</li>`).join("");
-  $("tsProgs").innerHTML = x.progs.map((p, i) => `<label class="opt"><input type="radio" name="tsp" value="${p[0]}"${(prev.p ? prev.p === p[0] : !i) ? " checked" : ""}><span>${esc(t(P[p[0]]))}<small>${esc(t(UI.pickup))}: ${esc(pickText(p[1]))}</small></span></label>`).join("");
-  $("tsTypes").innerHTML = Object.entries(TYPES).map(([k, v], i) => `<label class="opt"><input type="radio" name="tst" value="${k}"${(prev.t ? prev.t === k : !i) ? " checked" : ""}><span>${esc(t(v.n))}<small>${esc(t(v.d))}</small></span></label>`).join("");
-  warn();
+  const cos = cosOf(x), cSel = prev.c && cos.some(c => c.id === prev.c) ? prev.c : cos[0].id, cmp = prev.cmp || [];
+  $("tsCos").innerHTML = cos.map(c => coHTML(x, c, c.id === cSel, cmp.includes(c.id))).join("");
+  tsOptions(x, cos.find(c => c.id === cSel), prev);
   if ($("tourSheet").hidden) showSheet("tourSheet");
 }
+function coHTML(x, c, checked, cmp) {
+  const rules = (RULES[x.id] || []).map(([k, lbl]) => `<dt>${esc(t(lbl))}</dt><dd>${yn(c.rules ? c.rules[k] : null)}</dd>`).join("");
+  return `<div class="co"><label class="top"><input type="radio" name="tsc" value="${c.id}"${checked ? " checked" : ""}><b>${esc(coName(c))}</b>${c.sample ? `<span class="tag">${esc(t(UI.sampleTag))}</span>` : ""}</label>
+    ${c.sample ? `<p class="note" style="margin:8px 0 0">${esc(t(UI.sampleNote))}</p>` : ""}
+    <dl><dt>${esc(t(UI.fRev))}</dt><dd>${revHTML(c)}</dd><dt>${esc(t(UI.fAct))}</dt><dd>${esc(listTxt(c.acts))}</dd>${rules}
+      <dt>${esc(t(UI.fDur))}</dt><dd>${esc(c.dur ? t(c.dur) : t(UI.tbc))}</dd>
+      <dt>${esc(t(UI.fPick))}</dt><dd>${esc(pickOf(x, c))}</dd>
+      <dt>${esc(t(UI.fGroup))}</dt><dd>${esc(c.group ? t(c.group) : t(UI.tbc))}</dd>
+      <dt>${esc(t(UI.fInc))}</dt><dd>${esc(listTxt(c.inc))}</dd>
+      <dt>${esc(t(UI.fFee))}</dt><dd>${esc(feeTxt(c))}</dd></dl>
+    <div class="pr"><div>${esc(t(TYPES.join.n))}<b>${esc(priceTxt(c.join))}</b></div><div>${esc(t(TYPES.private.n))}<b>${esc(priceTxt(c.priv))}</b></div></div>
+    <label class="cmpck"><input type="checkbox" name="cmp" value="${c.id}"${cmp ? " checked" : ""}>${esc(t(UI.tickCmp))}</label></div>`;
+}
+function tsCo() {
+  const id = (document.querySelector('input[name="tsc"]:checked') || {}).value;
+  return cosOf(openTour).find(c => c.id === id) || cosOf(openTour)[0];
+}
+function tsOptions(x, c, prev = {}) {
+  const pr = progsOf(x, c), pk = prev.p && pr.some(p => p[0] === prev.p) ? prev.p : pr[0][0];
+  $("tsProgs").innerHTML = pr.map(p => `<label class="opt"><input type="radio" name="tsp" value="${p[0]}"${p[0] === pk ? " checked" : ""}><span>${esc(t(P[p[0]]))}<small>${esc(t(UI.pickup))}: ${esc(pickText(p[1]))}</small></span></label>`).join("");
+  $("tsTypes").innerHTML = Object.entries(TYPES).map(([k, v], i) => `<label class="opt"><input type="radio" name="tst" value="${k}"${(prev.t ? prev.t === k : !i) ? " checked" : ""}><span>${esc(t(v.n))} · ${esc(priceTxt(k === "join" ? c.join : c.priv))}<small>${esc(t(v.d))}</small></span></label>`).join("");
+  warn();
+}
+function tsKeep() {
+  const g = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+  return { p: g("tsp"), t: g("tst"), c: g("tsc"), cmp: [...document.querySelectorAll('input[name="cmp"]:checked')].map(i => i.value) };
+}
+/* ---------- compare ---------- */
+function openCmp() {
+  const x = openTour; if (!x) return;
+  const cos = cosOf(x), tk = tsKeep().cmp;
+  const list = (tk.length >= 2 ? cos.filter(c => tk.includes(c.id)) : cos).slice(0, 3);
+  const row = (lbl, f) => `<tr><th scope="row">${esc(t(lbl))}</th>${list.map(c => `<td>${f(c)}</td>`).join("")}</tr>`;
+  const rows = [
+    row(UI.listed, c => `${esc(t(TYPES.join.n))}: <b>${esc(priceTxt(c.join))}</b>`),
+    row(TYPES.private.n, c => esc(priceTxt(c.priv))),
+    row(UI.fRev, revHTML),
+    ...(RULES[x.id] || []).map(([k, lbl]) => row(lbl, c => yn(c.rules ? c.rules[k] : null))),
+    row(UI.fAct, c => esc(listTxt(c.acts))),
+    row(UI.fPick, c => esc(pickOf(x, c))),
+    row(UI.fDur, c => esc(c.dur ? t(c.dur) : t(UI.tbc))),
+    row(UI.fGroup, c => esc(c.group ? t(c.group) : t(UI.tbc))),
+    row(UI.fInc, c => esc(listTxt(c.inc))),
+    row(UI.fFee, c => esc(feeTxt(c)))
+  ].join("");
+  $("cmpTitle").textContent = t(UI.cmpTitle).replace("{t}", t(x.n));
+  $("cmpSub").textContent = t(UI.cmpSub) + " " + t(UI.privExtra);
+  $("cmpTbl").innerHTML = `<thead><tr><th></th>${list.map(c => `<th scope="col">${esc(coName(c))}${c.sample ? ` <span class="tag">${esc(t(UI.sampleTag))}</span>` : ""}</th>`).join("")}</tr></thead>
+    <tbody>${rows}<tr><th></th>${list.map(c => `<td><button type="button" class="btn gold small" data-pickco="${c.id}">${esc(t(UI.choose))}</button></td>`).join("")}</tr></tbody>`;
+  $("cmpSheet").hidden = false;
+  $("cmpSheet").querySelector(".x").focus();
+}
+function closeCmp() { $("cmpSheet").hidden = true; const b = $("tsCmp"); if (b && !$("tourSheet").hidden) b.focus(); }
 function warn() {
   const ty = document.querySelector('input[name="tst"]:checked');
-  $("tsWarn").textContent = t(ty && ty.value === "private" ? UI.privWarn : UI.joinWarn);
+  $("tsWarn").textContent = ty && ty.value === "private" ? t(UI.privWarn) + " " + t(UI.privExtra) : t(UI.joinWarn);
 }
 
 /* ---------- request form ---------- */
 function fillReqSelects() {
-  const v = { tour: $("rq-tour").value, prog: $("rq-prog").value, type: $("rq-type").value, rest: $("rq-rest").value, car: $("rq-car").value };
+  const v = { tour: $("rq-tour").value, co: $("rq-co").value, prog: $("rq-prog").value, type: $("rq-type").value, pay: $("rq-pay").value, rest: $("rq-rest").value, car: $("rq-car").value };
   $("rq-tour").innerHTML = TOURS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join("");
   $("rq-type").innerHTML = Object.entries(TYPES).map(([k, o]) => `<option value="${k}">${esc(t(o.n))}</option>`).join("");
+  $("rq-pay").innerHTML = PAY.map(o => `<option value="${o[0]}">${esc(t(o[1]))}</option>`).join("");
+  if (v.pay) $("rq-pay").value = v.pay;
   $("rq-rest").innerHTML = [...RESTS.map(r => [r.id, t(r.n)]), ["rec", t(UI.recommend)], ["other", t(UI.otherRest)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
   const sv = $("rq-svc").value;
   $("rq-svc").innerHTML = SVC.map((o, i) => `<option value="${i}">${esc(t(o))}</option>`).join("");
   if (sv) $("rq-svc").value = sv;
   $("rq-car").innerHTML = [...CARS.map(c => [c.id, t(c.n)]), ["any", t(UI.anyCar)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
   if (v.tour) $("rq-tour").value = v.tour;
-  fillProgs(v.prog);
+  fillCos(v.co, v.prog);
   if (v.type) $("rq-type").value = v.type;
   if (v.rest) $("rq-rest").value = v.rest;
   if (v.car) $("rq-car").value = v.car;
 }
+function rqTour() { return TOURS.find(y => y.id === $("rq-tour").value) || TOURS[0]; }
+function rqCo() { const cos = cosOf(rqTour()); return cos.find(c => c.id === $("rq-co").value) || cos[0]; }
+function fillCos(keepCo, keepProg) {
+  const cos = cosOf(rqTour());
+  $("rq-co").innerHTML = cos.map(c => `<option value="${c.id}">${esc(coName(c))}${c.sample ? " (" + esc(t(UI.sampleTag)) + ")" : ""}</option>`).join("");
+  if (keepCo && cos.some(c => c.id === keepCo)) $("rq-co").value = keepCo;
+  fillProgs(keepProg);
+}
 function fillProgs(keep) {
-  const x = TOURS.find(y => y.id === $("rq-tour").value) || TOURS[0];
-  $("rq-prog").innerHTML = x.progs.map(p => `<option value="${p[0]}">${esc(t(P[p[0]]))}${p[1] ? " · " + p[1] : ""}</option>`).join("");
-  if (keep && x.progs.some(p => p[0] === keep)) $("rq-prog").value = keep;
+  const x = rqTour();
+  $("rq-prog").innerHTML = progsOf(x, rqCo()).map(p => `<option value="${p[0]}">${esc(t(P[p[0]]))}${p[1] ? " · " + p[1] : ""}</option>`).join("");
+  if (keep && progsOf(x, rqCo()).some(p => p[0] === keep)) $("rq-prog").value = keep;
 }
 function setKind(k) {
   $("rq-kind").value = k;
@@ -1237,7 +1436,7 @@ function labels() {
 function openReq(k, pre = {}) {
   hideSheets();
   setKind(k);
-  if (pre.tour) { $("rq-tour").value = pre.tour; fillProgs(pre.prog); }
+  if (pre.tour) { $("rq-tour").value = pre.tour; fillCos(pre.co, pre.prog); }
   if (pre.type) $("rq-type").value = pre.type;
   if (pre.rest) $("rq-rest").value = pre.rest;
   if (pre.car) $("rq-car").value = pre.car;
@@ -1246,9 +1445,10 @@ function openReq(k, pre = {}) {
   showSheet("reqSheet");
 }
 function vals() {
-  const k = $("rq-kind").value, x = TOURS.find(y => y.id === $("rq-tour").value);
-  const p = x && x.progs.find(q => q[0] === $("rq-prog").value);
-  return { k, x, p, type: TYPES[$("rq-type").value], rest: $("rq-rest").value, car: $("rq-car").value,
+  const k = $("rq-kind").value, x = TOURS.find(y => y.id === $("rq-tour").value), co = x && rqCo();
+  const p = x && progsOf(x, co).find(q => q[0] === $("rq-prog").value);
+  const pay = PAY.find(o => o[0] === $("rq-pay").value) || PAY[0];
+  return { k, x, co, p, pay, tkey: $("rq-type").value, type: TYPES[$("rq-type").value], rest: $("rq-rest").value, car: $("rq-car").value,
     date: $("rq-date").value, time: $("rq-time").value, date2: $("rq-date2").value, a: $("rq-adults").value, c: $("rq-kids").value,
     name: $("rq-name").value.trim(), contact: $("rq-contact").value.trim(), pickup: $("rq-pickup").value.trim(), notes: $("rq-notes").value.trim() };
 }
@@ -1259,6 +1459,7 @@ const LB = {
   wTour: L3("I'd like to book a tour.", "我想预订行程。", "ขอจองทัวร์ครับ/ค่ะ"),
   wDine: L3("I'd like to book a restaurant.", "我想预订餐厅。", "ขอจองร้านอาหารครับ/ค่ะ"),
   wCar: L3("I'd like to rent a car.", "我想租车。", "ขอเช่ารถครับ/ค่ะ"),
+  co: L3("Company", "旅行社", "บริษัท"), pay: L3("Payment", "付款方式", "การจ่ายเงิน"),
   tour: L3("Tour", "行程", "ทัวร์"), prog: L3("Program", "时段", "โปรแกรม"), type: L3("Type", "类型", "ประเภท"),
   rest: L3("Restaurant", "餐厅", "ร้าน"), car: L3("Car", "车型", "รถ"),
   date: L3("Date", "日期", "วันที่"), time: L3("Time", "时间", "เวลา"), ret: L3("Return", "还车", "คืนรถ"),
@@ -1270,11 +1471,13 @@ function message() {
   const sep = lang === "zh" ? "：" : ": ", add = (k, val) => L.push(t(LB[k]) + sep + (val || x));
   if (v.k === "tour") {
     add("tour", v.x && t(v.x.n));
+    add("co", v.co && coName(v.co));
     add("prog", v.p && (t(P[v.p[0]]) + " (" + t(UI.pickup) + " " + pickText(v.p[1]) + ")"));
-    add("type", v.type && t(v.type.n));
+    add("type", v.type && (t(v.type.n) + (v.co ? " (" + priceTxt(v.tkey === "private" ? v.co.priv : v.co.join) + ")" : "")));
     add("date", v.date); if (v.time) add("time", v.time);
     L.push(t(LB.ppl) + sep + (v.a || 0) + "   " + t(LB.kids) + sep + (v.c || 0));
     add("pickup", v.pickup);
+    add("pay", t(v.pay[1]) + (v.pay[0] !== "cash" ? ", " + feeTxt(v.co) : ""));
   } else if (v.k === "dining") {
     const o = $("rq-rest").selectedOptions[0];
     add("rest", o && o.textContent);
@@ -1310,6 +1513,14 @@ function refresh() {
   const m = message();
   $("rqMsg").textContent = m;
   $("sendWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+  const ml = $("sendMail");
+  if (EMAIL) { ml.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(t(UI.mailSubj)) + "&body=" + encodeURIComponent(m); ml.removeAttribute("aria-disabled"); ml.textContent = "Email"; }
+  else { ml.href = "#"; ml.setAttribute("aria-disabled", "true"); ml.textContent = t(UI.mailSoonLbl); }
+  const v = vals();
+  if (v.k === "tour" && v.co) {
+    const sp = lang === "zh" ? "：" : ": ", pn = t(UI.listed) + sp + t(TYPES.join.n) + " " + priceTxt(v.co.join) + " · " + t(TYPES.private.n) + " " + priceTxt(v.co.priv) + (lang === "zh" ? "。" : ". ");
+    $("rqPayNote").textContent = pn + (v.pay[0] === "cash" ? t(UI.payCash) : t(UI.payFee).replace("{f}", feeTxt(v.co)).replace("{c}", coName(v.co)));
+  }
   $("rqErr").textContent = "";
 }
 function check() {
@@ -1327,8 +1538,8 @@ function setLang(l) {
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
   rStatic(); rChips(); rTours(); rDining(); rCars(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
   if (openTour && !$("tourSheet").hidden) {
-    const p = document.querySelector('input[name="tsp"]:checked'), ty = document.querySelector('input[name="tst"]:checked');
-    openTourSheet(openTour.id, { p: p && p.value, t: ty && ty.value });
+    openTourSheet(openTour.id, tsKeep());
+    if (!$("cmpSheet").hidden) openCmp();
   }
 }
 
@@ -1338,17 +1549,33 @@ document.addEventListener("click", e => {
   const ch = e.target.closest("[data-cat]"); if (ch) { cat = ch.dataset.cat; rChips(); rTours(); return; }
   const tc = e.target.closest("[data-tour]"); if (tc) { openTourSheet(tc.dataset.tour); return; }
   const rq = e.target.closest("[data-req]"); if (rq) { openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car }); return; }
-  if (e.target.closest("[data-close]") || e.target.classList.contains("sheet")) { hideSheets(); return; }
+  if (e.target.closest("[data-cmpback]") || e.target.id === "cmpSheet") { closeCmp(); return; }
+  const pc = e.target.closest("[data-pickco]");
+  if (pc) { const r = document.querySelector(`input[name="tsc"][value="${pc.dataset.pickco}"]`); if (r) { r.checked = true; tsOptions(openTour, tsCo(), tsKeep()); } closeCmp(); return; }
+  if (e.target.closest("#tsCmp")) { openCmp(); return; }
+  if (e.target.closest("[data-close]") || e.target.classList.contains("sheet")) { $("cmpSheet").hidden = true; hideSheets(); return; }
   const oa = e.target.closest("[data-open-acc]");
   if (oa) { const d = document.querySelector(`#acc details[data-id="${oa.dataset.openAcc}"]`); if (d) d.open = true; }
 });
-document.addEventListener("change", e => { if (e.target.name === "tst") warn(); });
-addEventListener("keydown", e => { if (e.key === "Escape") hideSheets(); });
+document.addEventListener("change", e => {
+  if (e.target.name === "tst") warn();
+  if (e.target.name === "tsc") tsOptions(openTour, tsCo(), tsKeep());
+  if (e.target.name === "cmp" && e.target.checked && document.querySelectorAll('input[name="cmp"]:checked').length > 3) e.target.checked = false;
+});
+addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("cmpSheet").hidden) closeCmp(); else hideSheets(); } });
 $("tsBook").addEventListener("click", () => {
   const x = openTour, p = document.querySelector('input[name="tsp"]:checked'), ty = document.querySelector('input[name="tst"]:checked');
-  openReq("tour", { tour: x.id, prog: p && p.value, type: ty && ty.value });
+  const c = tsCo();
+  openReq("tour", { tour: x.id, co: c && c.id, prog: p && p.value, type: ty && ty.value });
 });
-$("rq-tour").addEventListener("change", () => fillProgs());
+$("rq-tour").addEventListener("change", () => fillCos());
+$("rq-co").addEventListener("change", () => fillProgs());
+$("sendMail").addEventListener("click", e => {
+  refresh();
+  if (!EMAIL) { e.preventDefault(); $("rqOk").textContent = t(UI.mailSoon); return; }
+  if (!check()) { e.preventDefault(); return; }
+  $("rqOk").textContent = t(UI.mailOpen);
+});
 $("rq").addEventListener("input", refresh);
 $("rq").addEventListener("change", refresh);
 $("rq").addEventListener("submit", e => e.preventDefault());
