@@ -86,12 +86,12 @@ nav.top+.tools{margin-inline-start:8px}
 
 /* quick tiles (Okaeshi-style) */
 .quick{position:relative;z-index:2;margin-top:-34px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px #0000001f}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px #0000001f}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:14px 6px;background:var(--card);text-decoration:none;font-size:14px;text-align:center;color:var(--ink)}
 .tile svg{color:var(--gold);width:26px;height:26px}
 .tile:hover{background:var(--panel)}
 .tile.red svg,.tile.red{color:var(--red)}
-@media(min-width:800px){.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(min-width:800px){.tiles{grid-template-columns:repeat(9,minmax(0,1fr))}}
 
 /* chips */
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none}
@@ -225,9 +225,13 @@ details.credits ul{margin:0;padding-inline-start:18px}
 .call.host{background:var(--teak);color:#f3e7d4}
 .call.host b{font-size:24px;color:var(--gold2)}
 @media(max-width:760px){.sosgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.near{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.near a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:44px;text-decoration:none;font-size:14px}
-.near svg{width:16px;height:16px;color:var(--gold)}
+.near h3{font-size:19px;margin:26px 0 10px}
+.near h3:first-child{margin-top:0}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:700px){.ngrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ngrid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 8px;min-height:92px;text-decoration:none;font-size:14px;line-height:1.3}
+.ngrid a:hover{border-color:var(--gold)}
+.ngrid svg{width:26px;height:26px;color:var(--gold)}
 
 /* contact */
 .contact{background:var(--teak);color:#efe6d8}
@@ -342,6 +346,11 @@ html.locked #gate{display:flex}
   <symbol id="i-pool" viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></symbol>
   <symbol id="i-wash" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6.5h2"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6ZM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path d="M5 4h14l-7 8ZM12 12v8M8 20h8"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M7 7h6v4H7ZM15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
   <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4"/></symbol>
   <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8"/></symbol>
   <symbol id="i-rule" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7M9 7h3"/></symbol>
@@ -454,6 +463,7 @@ html.locked #gate{display:flex}
       <a href="#discover" data-i="navDiscover">Discover</a>
       <a href="#tips" data-i="navTips">Local tips</a>
       <a href="#stay" data-i="navStay">Your stay</a>
+      <a href="#nearby" data-i="navNear">Near me</a>
       <a href="#contact" data-i="navContact">Contact</a>
     </nav>
     <div class="tools">
@@ -493,6 +503,7 @@ html.locked #gate{display:flex}
       <a class="tile" href="#stay" data-open-acc="wifi"><svg class="i"><use href="#i-wifi"/></svg><span>Wi-Fi</span></a>
       <a class="tile" href="#stay" data-open-acc="airport"><svg class="i"><use href="#i-plane"/></svg><span data-i="tAirport">Airport pickup</span></a>
       <a class="tile" href="#tips"><svg class="i"><use href="#i-temple"/></svg><span data-i="tTips">Local tips</span></a>
+      <a class="tile" href="#nearby"><svg class="i"><use href="#i-target"/></svg><span data-i="tNear">Near me</span></a>
       <a class="tile red" href="#sos"><svg class="i"><use href="#i-sos"/></svg><span data-i="tSos">Emergency</span></a>
     </div>
   </div>
@@ -592,7 +603,20 @@ html.locked #gate{display:flex}
 </section>
 
 <div class="chain"></div>
-<section id="sos" class="alt">
+<section id="nearby" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="nearH">Near me</h2>
+        <p class="lead" data-i="nearLead">Tap a place to open Google Maps and see what's closest to you right now. Allow location if your phone asks.</p>
+      </div>
+    </div>
+    <div class="near" id="near"></div>
+  </div>
+</section>
+
+<div class="chain"></div>
+<section id="sos">
   <div class="wrap">
     <div class="head">
       <div>
@@ -608,8 +632,7 @@ html.locked #gate{display:flex}
       <a class="call host" href="tel:+66644049874"><b>064 404 9874</b><span data-i="sBoat">Call Boat, your host</span></a>
     </div>
     <p class="note" style="margin-top:12px" data-i="sosNote">Villa manager hotline: coming soon.</p>
-    <h3 style="margin-top:30px" data-i="nearH">Find nearby</h3>
-    <div class="near" id="near"></div>
+    <p style="margin-top:22px"><a class="btn line small" href="#nearby"><svg class="i"><use href="#i-target"/></svg><span data-i="nearSos">Hospitals, pharmacies and more near you</span></a></p>
   </div>
 </section>
 
@@ -824,7 +847,11 @@ const S = {
   sFire: L3("Fire", "火警", "ดับเพลิง"),
   sBoat: L3("Call Boat, your host", "致电管家 Boat", "โทรหาโบ๊ท โฮสต์ของคุณ"),
   sosNote: L3("Villa manager hotline: coming soon.", "别墅经理热线：即将公布。", "สายด่วนผู้จัดการวิลล่า: เร็วๆ นี้"),
-  nearH: L3("Find nearby", "查找附近", "ค้นหาใกล้ฉัน"),
+  nearH: L3("Near me", "我附近", "ใกล้ฉัน"),
+  navNear: L3("Near me", "附近", "ใกล้ฉัน"),
+  tNear: L3("Near me", "附近", "ใกล้ฉัน"),
+  nearLead: L3("Tap a place to open Google Maps and see what's closest to you right now. Allow location if your phone asks.", "点击即可在 Google 地图中查看离您最近的地点。如手机询问，请允许使用位置信息。", "กดเพื่อเปิด Google Maps ดูว่าที่ไหนใกล้คุณที่สุดตอนนี้ ถ้ามือถือถาม ให้กดอนุญาตตำแหน่ง"),
+  nearSos: L3("Hospitals, pharmacies and more near you", "附近的医院、药店等", "โรงพยาบาล ร้านขายยา และที่อื่นๆ ใกล้คุณ"),
   contactH: L3("Message Boat any time", "随时联系 Boat", "ทักโบ๊ทได้ตลอดเวลา"),
   contactLead: L3("Scan a QR code or tap a button to open the app. Day or night, I'm here to help.", "扫描二维码或点击按钮即可打开应用。无论白天黑夜，我都在。", "สแกน QR หรือกดปุ่มเพื่อเปิดแอป ไม่ว่ากลางวันหรือกลางคืน ผมพร้อมช่วยเสมอ"),
   openWa: L3("Open WhatsApp", "打开 WhatsApp", "เปิด WhatsApp"),
@@ -1054,13 +1081,29 @@ const CREDITS = [
   ["White Temple, Chiang Rai", "Jakub Hałun", "CC BY-SA 4.0"]
 ];
 const NEAR = [
-  ["i-cross", L3("Hospital", "医院", "โรงพยาบาล"), "hospital"],
-  ["i-pill", L3("Pharmacy", "药店", "ร้านขายยา"), "pharmacy"],
-  ["i-shield", L3("Police station", "警察局", "สถานีตำรวจ"), "police station"],
-  ["i-atm", L3("ATM", "取款机", "ตู้ ATM"), "ATM"],
-  ["i-shop", L3("7-Eleven", "7-Eleven 便利店", "เซเว่น อีเลฟเว่น"), "7-Eleven"],
-  ["i-atm", L3("Currency exchange", "货币兑换", "ร้านแลกเงิน"), "currency exchange"],
-  ["i-plug", L3("EV charging", "电动车充电站", "ที่ชาร์จรถไฟฟ้า"), "EV charging station"]
+  { g: L3("Health & safety", "医疗与安全", "สุขภาพและความปลอดภัย"), items: [
+    ["i-cross", L3("Hospital", "医院", "โรงพยาบาล"), "hospital"],
+    ["i-cross", L3("Clinic", "诊所", "คลินิก"), "clinic"],
+    ["i-pill", L3("Pharmacy", "药店", "ร้านขายยา"), "pharmacy"],
+    ["i-shield", L3("Police station", "警察局", "สถานีตำรวจ"), "police station"] ] },
+  { g: L3("Shopping", "购物", "ช้อปปิ้ง"), items: [
+    ["i-shop", L3("7-Eleven / convenience store", "7-Eleven / 便利店", "เซเว่นฯ / ร้านสะดวกซื้อ"), "convenience store"],
+    ["i-cart", L3("Supermarket", "超市", "ซูเปอร์มาร์เก็ต"), "supermarket"],
+    ["i-bag", L3("Shopping mall", "购物中心", "ห้างสรรพสินค้า"), "shopping mall"],
+    ["i-leaf", L3("Local market", "当地市场", "ตลาดสด"), "local market"] ] },
+  { g: L3("Food & drink", "餐饮", "อาหารและเครื่องดื่ม"), items: [
+    ["i-dine", L3("Restaurants", "餐厅", "ร้านอาหาร"), "restaurants"],
+    ["i-cup", L3("Cafés", "咖啡馆", "คาเฟ่"), "cafe"],
+    ["i-glass", L3("Bars & pubs", "酒吧", "บาร์และผับ"), "bar"],
+    ["i-moon", L3("Night market", "夜市", "ตลาดกลางคืน"), "night market"] ] },
+  { g: L3("Car & money", "用车与钱款", "รถและการเงิน"), items: [
+    ["i-fuel", L3("Gas station", "加油站", "ปั๊มน้ำมัน"), "gas station"],
+    ["i-plug", L3("EV charging", "电动车充电站", "ที่ชาร์จรถไฟฟ้า"), "EV charging station"],
+    ["i-atm", L3("ATM", "取款机", "ตู้ ATM"), "ATM"],
+    ["i-swap", L3("Currency exchange", "货币兑换", "ร้านแลกเงิน"), "currency exchange"] ] },
+  { g: L3("Relax", "休闲放松", "ผ่อนคลาย"), items: [
+    ["i-leaf", L3("Massage & spa", "按摩与水疗", "นวดและสปา"), "massage spa"],
+    ["i-temple", L3("Temples", "寺庙", "วัด"), "temple"] ] }
 ];
 const SOON = L3("coming soon", "即将公布", "เร็วๆ นี้");
 const GUIDE = [
@@ -1301,7 +1344,7 @@ function rGuide() {
   }</div></details>`).join("");
 }
 function rNear() {
-  $("near").innerHTML = NEAR.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2] + " near me")}" target="_blank" rel="noopener" title="${esc(t(UI.near))}">${icon(n[0])}${esc(t(n[1]))}</a>`).join("");
+  $("near").innerHTML = NEAR.map(gr => `<h3>${esc(t(gr.g))}</h3><div class="ngrid">${gr.items.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2] + " near me")}" target="_blank" rel="noopener" title="${esc(t(UI.near))}">${icon(n[0])}<span>${esc(t(n[1]))}</span></a>`).join("")}</div>`).join("");
 }
 function rTips() {
   $("tipsGrid").innerHTML = TIPS.map(g => `<div class="tip${g.wide ? " wide" : ""}"><h3>${icon(g.icon)}${esc(t(g.n))}</h3>${
